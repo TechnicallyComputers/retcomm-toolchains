@@ -540,6 +540,9 @@ stage_linux_sysroot() {
     "${SYSROOT_LIBGLX0_URL:?}"
     "${SYSROOT_LIBGLVND_DEV_URL:?}"
     "${SYSROOT_LIBGL_DEV_URL:?}"
+    "${SYSROOT_LIBGLX_DEV_URL:?}"
+    "${SYSROOT_LIBOPENGL0_URL:?}"
+    "${SYSROOT_LIBOPENGL_DEV_URL:?}"
     "${SYSROOT_ZLIB1G_URL:?}"
     "${SYSROOT_ZLIB1G_DEV_URL:?}"
   )
@@ -566,6 +569,21 @@ stage_linux_sysroot() {
   }
   [[ -f "${sr}/usr/include/GL/gl.h" ]] || {
     echo "sysroot missing GL/gl.h" >&2
+    exit 1
+  }
+  # GLVND completeness: FindOpenGL's default path creates OpenGL::GL only when
+  # glx.h + libGLX.so + libOpenGL.so all resolve; otherwise consumers must set
+  # OpenGL_GL_PREFERENCE=LEGACY. Ship both paths (see pins.env GLVND debs).
+  [[ -f "${sr}/usr/include/GL/glx.h" ]] || {
+    echo "sysroot missing GL/glx.h (libglx-dev)" >&2
+    exit 1
+  }
+  [[ -e "${sr}/usr/lib/x86_64-linux-gnu/libGLX.so" ]] || {
+    echo "sysroot missing libGLX.so (libglx-dev)" >&2
+    exit 1
+  }
+  [[ -e "${sr}/usr/lib/x86_64-linux-gnu/libOpenGL.so" ]] || {
+    echo "sysroot missing libOpenGL.so (libopengl-dev)" >&2
     exit 1
   }
   # libstdc++ multiarch include root (versioned).
