@@ -60,7 +60,7 @@ jobs:
           name: cmake-clang-v1-packs
           path: dist/cmake-clang-v1-*.zip
           if-no-files-found: error
-          retention-days: 30
+          retention-days: 5
 
   release:
     name: GitHub Release
