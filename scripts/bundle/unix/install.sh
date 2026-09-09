@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Self-install: copy this unpacked pack into the shared RetComM toolchain cache
+# Self-install: copy this unpacked pack into the shared Retro toolchain cache
 # and add it to the user shell PATH (idempotent).
 #
 # Run from the extracted zip root:
@@ -16,7 +16,7 @@ usage() {
   cat <<EOF
 Usage: ./install.sh [--force] [--help]
 
-Install this toolchain pack into the shared RetComM cache and add
+Install this toolchain pack into the shared Retro cache and add
 \`…/toolchains/${PACK_ID}/latest/bin\` to your login PATH (idempotent).
 
 Options:

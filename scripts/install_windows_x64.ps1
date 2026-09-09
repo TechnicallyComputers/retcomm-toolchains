@@ -1,10 +1,10 @@
-# Install cmake-clang-v1 (Windows x64 / llvm-mingw UCRT) into the RetComM cache.
+# Install cmake-clang-v1 (Windows x64 / llvm-mingw UCRT) into the Retro cache.
 #
 #   .\scripts\install_windows_x64.ps1
 #   .\scripts\install_windows_x64.ps1 -FromZip $env:USERPROFILE\Downloads\cmake-clang-v1-windows-x64.zip
 #   .\scripts\install_windows_x64.ps1 -Download -Force
 #
-# Layout (matches RetComM + standalone setup hosts):
+# Layout (matches Retro + standalone setup hosts):
 #   %LOCALAPPDATA%\retcomm\toolchains\cmake-clang-v1\<tag>\
 
 [CmdletBinding()]
@@ -13,7 +13,7 @@ param(
     [switch]$Download,
     [switch]$Force,
     [string]$Prefix = "",
-    [string]$Repo = $(if ($env:RETCOMM_TOOLCHAIN_REPO) { $env:RETCOMM_TOOLCHAIN_REPO } else { "TechnicallyComputers/retcomm-toolchains" })
+    [string]$Repo = $(if ($env:RETCOMM_TOOLCHAIN_REPO) { $env:RETCOMM_TOOLCHAIN_REPO } else { "RetroPortingToolKit/RetroPorting-Toolchains" })
 )
 
 $ErrorActionPreference = "Stop"
@@ -123,7 +123,7 @@ function Write-DevHowto([string]$PackRoot, [string]$Ver) {
     Write-Host ""
     Write-Host "Installed $PackId $Ver -> $PackRoot"
     Write-Host ""
-    Write-Host "This is the shared RetComM toolchain cache. RetComM, title setup wizards, and"
+    Write-Host "This is the shared Retro toolchain cache. Retro, title setup wizards, and"
     Write-Host "standalone ensure-toolchain will reuse it (no second download)."
     Write-Host ""
     Write-Host "Activate for recomp / CMake / Ninja development (cmd.exe):"

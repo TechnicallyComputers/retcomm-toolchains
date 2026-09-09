@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Install cmake-clang-v1 (Linux x64) into the shared RetComM toolchain cache.
+# Install cmake-clang-v1 (Linux x64) into the shared Retro toolchain cache.
 #
 #   ./scripts/install_linux_x64.sh
 #   ./scripts/install_linux_x64.sh --from-zip ~/Downloads/cmake-clang-v1-linux-x64.zip

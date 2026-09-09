@@ -1,4 +1,4 @@
-# Remove this toolchain from the shared RetComM cache and from the user PATH.
+# Remove this toolchain from the shared Retro cache and from the user PATH.
 #
 #   .\uninstall.ps1
 #   .\uninstall.ps1 -AllVersions

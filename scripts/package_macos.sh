@@ -65,7 +65,7 @@ chmod +x "${STAGE}/env.sh"
 cat >"${STAGE}/README.md" <<EOF
 # ${PACK_ID} (${OS_TAG})
 
-macOS RetComM toolchain helpers:
+macOS Retro toolchain helpers:
 
 - CMake ${CMAKE_VERSION} (universal)
 - Ninja ${NINJA_VERSION}
@@ -84,7 +84,7 @@ clang --version
 
 ## Install (recommended)
 
-From this extracted zip root — shared RetComM cache + shell PATH (idempotent):
+From this extracted zip root — shared Retro cache + shell PATH (idempotent):
 
 \`\`\`bash
 ./install.sh

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Remove this toolchain from the shared RetComM cache and from the user PATH.
+# Remove this toolchain from the shared Retro cache and from the user PATH.
 #
 # Run from the extracted zip root or from the installed cache copy:
 #   ./uninstall.sh
@@ -15,7 +15,7 @@ usage() {
   cat <<EOF
 Usage: ./uninstall.sh [--all-versions] [--help]
 
-Remove ${PACK_ID} from the shared RetComM cache and strip its PATH hook
+Remove ${PACK_ID} from the shared Retro cache and strip its PATH hook
 from your shell profiles (idempotent if already removed).
 
 Options:

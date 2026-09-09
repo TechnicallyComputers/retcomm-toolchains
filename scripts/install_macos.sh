@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Install cmake-clang-v1 (macOS universal: CMake + Ninja) into the RetComM cache.
+# Install cmake-clang-v1 (macOS universal: CMake + Ninja) into the Retro cache.
 # Requires Xcode Command Line Tools for Apple Clang / SDK.
 #
 #   ./scripts/install_macos.sh

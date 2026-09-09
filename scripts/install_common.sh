@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Shared helpers for installing cmake-clang-v1 into the RetComM toolchain cache.
+# Shared helpers for installing cmake-clang-v1 into the Retro toolchain cache.
 #
-# Layout (matches RetComM + standalone setup hosts):
+# Layout (matches Retro + standalone setup hosts):
 #   Windows: %LOCALAPPDATA%\retcomm\toolchains\<id>\<tag>\
 #   Linux / macOS: ${XDG_DATA_HOME:-~/.local/share}/retcomm/toolchains/<id>/<tag>/
 set -euo pipefail
@@ -10,7 +10,7 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 # shellcheck disable=SC1091
 source "${ROOT}/pins.env"
 
-DEFAULT_REPO="${RETCOMM_TOOLCHAIN_REPO:-TechnicallyComputers/retcomm-toolchains}"
+DEFAULT_REPO="${RETCOMM_TOOLCHAIN_REPO:-RetroPortingToolKit/RetroPorting-Toolchains}"
 CMAKE_BIN_NAME=cmake
 
 retcomm_data_home() {
@@ -204,7 +204,7 @@ print_dev_howto() {
 
 Installed ${PACK_ID} ${ver} → ${pack_root}
 
-This is the shared RetComM toolchain cache. RetComM, title setup wizards, and
+This is the shared Retro toolchain cache. Retro, title setup wizards, and
 standalone ensure-toolchain will reuse it (no second download).
 
 Activate for this shell (recomp / CMake / Ninja development):
@@ -337,8 +337,8 @@ usage_install() {
   cat <<EOF
 Usage: ${me} [options]
 
-Install the ${PACK_ID} (${os_tag}) pack into the shared RetComM toolchain cache
-so RetComM, title wizards, and local recomp builds all share one toolchain.
+Install the ${PACK_ID} (${os_tag}) pack into the shared Retro toolchain cache
+so Retro, title wizards, and local recomp builds all share one toolchain.
 
 Options:
   --from-zip PATH   Install from a local cmake-clang-v1-*.zip

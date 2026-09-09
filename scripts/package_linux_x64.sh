@@ -191,7 +191,7 @@ chmod +x "${STAGE}/env.sh"
 cat >"${STAGE}/README.md" <<EOF
 # ${PACK_ID} (${OS_TAG})
 
-Portable RetComM / psxrecomp toolchain pack:
+Portable Retro / psxrecomp toolchain pack:
 
 - LLVM/Clang ${LLVM_VERSION} + lld (pruned official Linux-X64 build)
 - Bundled \`libxml2.so.2\` + \`libicuuc.so.70\` / \`libicudata.so.70\` (Ubuntu jammy)
@@ -208,7 +208,7 @@ Portable RetComM / psxrecomp toolchain pack:
 
 ## Install (recommended)
 
-From this extracted zip root — copies into the shared RetComM cache and adds
+From this extracted zip root — copies into the shared Retro cache and adds
 \`latest/bin\` to your shell PATH (idempotent):
 
 \`\`\`bash
@@ -231,7 +231,7 @@ cmake --version
 clang --version
 \`\`\`
 
-RetComM / title wizards also find the pack under
+Retro / title wizards also find the pack under
 \`~/.local/share/retcomm/toolchains/${PACK_ID}/\` after \`./install.sh\`.
 
 **SteamOS / Deck:** do **not** unlock \`steamos-readonly\` or install

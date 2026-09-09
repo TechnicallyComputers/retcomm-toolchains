@@ -1,11 +1,11 @@
 # retcomm-toolchains
 
-[![GitHub downloads (all assets, all releases)](https://img.shields.io/github/downloads/TechnicallyComputers/RetComM-toolchains/total)](https://github.com/TechnicallyComputers/RetComM-toolchains/releases)
-[![GitHub downloads (latest release)](https://img.shields.io/github/downloads/TechnicallyComputers/RetComM-toolchains/latest/total)](https://github.com/TechnicallyComputers/RetComM-toolchains/releases/latest)
-[![GitHub release](https://img.shields.io/github/v/release/TechnicallyComputers/RetComM-toolchains)](https://github.com/TechnicallyComputers/RetComM-toolchains/releases/latest)
+[![GitHub downloads (all assets, all releases)](https://img.shields.io/github/downloads/RetroPortingToolKit/RetroPorting-Toolchains/total)](https://github.com/RetroPortingToolKit/RetroPorting-Toolchains/releases)
+[![GitHub downloads (latest release)](https://img.shields.io/github/downloads/RetroPortingToolKit/RetroPorting-Toolchains/latest/total)](https://github.com/RetroPortingToolKit/RetroPorting-Toolchains/releases/latest)
+[![GitHub release](https://img.shields.io/github/v/release/RetroPortingToolKit/RetroPorting-Toolchains)](https://github.com/RetroPortingToolKit/RetroPorting-Toolchains/releases/latest)
 
 Shared, fetch-on-demand toolchain packs for
-[RetComM](https://github.com/TechnicallyComputers/RetComM-Launcher) and
+[Retro](https://github.com/RetroPortingToolKit/Retro-Launcher) and
 standalone recomp setup hosts (psxrecomp / snesrecomp / …).
 
 Packs are **not** shipped inside lean game zips. Clients download (or accept an
@@ -40,7 +40,7 @@ Offline: pass a `cmake-clang-v1-*.zip` to the setup wizard / `ensure-toolchain
 
 Each GitHub Release asset ships `install` / `uninstall` at the **zip root**.
 Extract, then run from that directory — this copies the pack into the shared
-RetComM cache and adds `latest/bin` to your login PATH (**idempotent** add;
+Retro cache and adds `latest/bin` to your login PATH (**idempotent** add;
 uninstall removes the entry even if it was already gone).
 
 ```bash
@@ -80,7 +80,7 @@ uninstall.bat
 | `--force` / `-Force` | Replace an existing matching `<tag>/` dir |
 | `--prefix DIR` / `-Prefix` | Custom cache root (still `<tag>/` underneath) |
 
-RetComM / standalone wizards find the shared cache automatically after install.
+Retro / standalone wizards find the shared cache automatically after install.
 Session-only alternative (no PATH change): source `env.sh` / `call env.bat`
 from the pack root.
 
@@ -107,15 +107,15 @@ Each pack ships `retcomm-toolchain.json`:
 
 | Layer | Where | Scope |
 |-------|--------|--------|
-| **Catalog title** | `build.toolchain.min_version` in [retcomm-catalog](https://github.com/TechnicallyComputers/retcomm-catalog) | That title when RetComM installs / builds |
+| **Catalog title** | `build.toolchain.min_version` in [retcomm-catalog](https://github.com/RetroPortingToolKit/Retro-Catalog) | That title when Retro installs / builds |
 | **Engine / wizard** | None by default — download GitHub `/releases/latest` | Standalone setup wizard / `ensure-toolchain` |
 | **Override** | `RETCOMM_TOOLCHAIN_MIN_VERSION`, `ensure-toolchain --min-version` | Session / CI (optional floor) |
 
 Different titles (and engines) can require different floors against the **same**
-pack id. RetComM picks the newest cached pack that satisfies the title’s
+pack id. Retro picks the newest cached pack that satisfies the title’s
 `min_version`, or downloads a newer release and leaves older tags on disk.
 
-Mechanism (compare / ensure / replace) lives in RetComM and the engine hosts —
+Mechanism (compare / ensure / replace) lives in Retro and the engine hosts —
 not in per-game `game.toml`.
 
 ## Pack id: `cmake-clang-v1`
@@ -160,7 +160,7 @@ Point title `build.toolchain` at this repo:
 ```json
 "toolchain": {
   "id": "cmake-clang-v1",
-  "github": "TechnicallyComputers/retcomm-toolchains",
+  "github": "RetroPortingToolKit/RetroPorting-Toolchains",
   "min_version": "1.0.6",
   "asset_glob": {
     "linux": "*cmake-clang-v1*linux*",
@@ -186,7 +186,7 @@ rejects those undefs; SteamOS still uses the same jammy `--sysroot` (unchanged).
 
 **1.0.12+** (Linux): ships an Ubuntu jammy amd64 **build sysroot** under
 `sysroot/` (glibc + linux-api + libstdc++ + OpenGL headers and linker stubs).
-`clang.cfg` sets `--sysroot=<CFGDIR>/../sysroot`; RetComM passes
+`clang.cfg` sets `--sysroot=<CFGDIR>/../sysroot`; Retro passes
 `-DCMAKE_SYSROOT`. SteamOS / Deck installs no longer need `steamos-readonly`
 or `base-devel`. Also stages zlib into `deps/` like Windows.
 
@@ -214,8 +214,8 @@ Linux packs from **1.0.4** ship `libxml2.so.2` and default clang to
 that only ship newer ICU SONAMEs (Fedora/Cachy ICU 78). `env.sh` prepends pack
 `lib/` to `LD_LIBRARY_PATH`; `patchelf` sets `$ORIGIN/../lib` on `lld` /
 `ld.lld`. **1.0.6+** ships [python-build-standalone](https://github.com/astral-sh/python-build-standalone)
-CPython under `python/` so RetComM generate does not need a system Python
-(Windows Store alias stubs included). Older caches still work: RetComM can
+CPython under `python/` so Retro generate does not need a system Python
+(Windows Store alias stubs included). Older caches still work: Retro can
 fetch the same PBS build into `toolchains/python-standalone/` on demand.
 
 ## License / redistribution

@@ -1,4 +1,4 @@
-# Self-install: copy this unpacked pack into the shared RetComM toolchain cache
+# Self-install: copy this unpacked pack into the shared Retro toolchain cache
 # and add latest\bin to the user PATH (idempotent).
 #
 #   .\install.ps1

@@ -129,7 +129,7 @@ chmod +x "${STAGE}/env.sh"
 cat >"${STAGE}/README.md" <<EOF
 # ${PACK_ID} (${OS_TAG})
 
-Self-contained Windows toolchain for RetComM / psxrecomp local builds:
+Self-contained Windows toolchain for Retro / psxrecomp local builds:
 
 - llvm-mingw ${LLVM_MINGW_TAG} (LLVM/Clang/LLD + mingw-w64 **UCRT** sysroot)
 - CMake ${CMAKE_VERSION}
@@ -143,7 +143,7 @@ No Visual Studio install required. Targets Windows 10+ (UCRT).
 
 ## Install (recommended)
 
-From this extracted zip root — shared RetComM cache + user PATH (idempotent):
+From this extracted zip root — shared Retro cache + user PATH (idempotent):
 
 \`\`\`bat
 install.bat
